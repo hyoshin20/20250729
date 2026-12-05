@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 데이터와 레이블 활동지</title>
+<style>
+:root{--main:#d9479b;--dark:#a82d74;--soft:#fdf0f7;--ink:#26272b;--line:#d5d8e2}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f9;color:var(--ink);font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.head{display:flex;gap:16px;background:var(--main);color:#fff;border-radius:40px;font-weight:800;overflow:hidden;font-size:18px}
+.head b{background:var(--dark);padding:10px 22px}.head span{padding:10px 0}
+.intro{border:2px solid #f0b9d8;border-radius:12px;padding:10px 16px;margin:12px 0;font-weight:700;background:#fff}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:600px){nav{grid-template-columns:repeat(2,1fr)}}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 18px;font-weight:700;background:#edeef2;color:var(--ink)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2f6fe4}
+nav button{background:#fff;border:2px solid var(--line);font-size:14px}
+nav button[aria-selected=true]{border-color:var(--main);background:var(--soft);color:var(--dark)}
+section{background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+h2{font-size:18px;margin:0 0 4px}.help{color:#666a75;margin:0 0 12px;font-size:14px}
+.bank,.zone{border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:64px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.zone{min-height:150px;background:var(--soft);border-color:var(--main)}
+.zone:nth-child(2){background:#eef5fd;border-color:#4a98d8}.zone:nth-child(3){background:#f4f4f5;border-color:#999}
+.zone h3{width:100%;margin:0;text-align:center;background:#fff;border-radius:8px;font-size:16px;cursor:pointer;padding:4px}
+.card{background:#fff;border:2px solid var(--line);border-bottom-width:4px;color:var(--ink);padding:6px 12px}
+.card.sel{border-color:#2f6fe4;background:#e8f0fd}.card.ok{border-color:#3d9b45;background:#ebf7ec}.card.no{border-color:#d84a4a;background:#fdeeee}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.primary{background:var(--main);color:#fff}.next{background:#2f6fe4;color:#fff}
+.msg{text-align:center;font-weight:700;min-height:1.6em;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px}th{background:var(--soft)}.scroll{overflow-x:auto}
+select{font:inherit;padding:4px}
+textarea{width:100%;min-height:80px;font:inherit;border:2px dashed var(--main);border-radius:12px;padding:10px}
+.note{background:#e9f0fe;border-radius:12px;padding:12px;margin-top:14px;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.gallery figure{margin:0;text-align:center;font-weight:800;border-radius:16px;padding:10px 4px;background:#ffe9e9;border:2px solid #f5b5b5}
+.gallery figure:nth-child(2){background:#ffeaf1;border-color:#f6b3ca}.gallery figure:nth-child(3){background:#fff7d6;border-color:#f0d56a}.gallery figure:nth-child(4){background:#f1e8fa;border-color:#cdb0e8}
+.gallery svg{width:min(90px,80%);aspect-ratio:1;display:block;margin:0 auto}
+.fruit{width:30px;height:30px;vertical-align:middle;margin-right:4px}
+body{background:linear-gradient(#fff0f7,#f8f7f9 420px) no-repeat #f8f7f9}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="f-사과" viewBox="0 0 100 100"><path d="M50 30C38 18 12 24 14 52c2 24 18 40 28 40 4 0 5-3 8-3s4 3 8 3c10 0 26-16 28-40 2-28-24-34-36-22z" fill="#e5383b"/><path d="M50 30q-2-14 6-22" stroke="#7a4a21" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 18q12-12 26-6-10 14-26 6z" fill="#4c9a3f"/><ellipse cx="30" cy="46" rx="6" ry="11" fill="#fff" opacity=".35"/></symbol>
+<symbol id="f-딸기" viewBox="0 0 100 100"><path d="M50 95C30 85 10 58 14 40c4-16 22-18 36-10 14-8 32-6 36 10 4 18-16 45-36 55z" fill="#f0334d"/><path d="M50 32L28 20l16 2 6-16 6 16 16-2z" fill="#3f9142" stroke="#3f9142" stroke-width="4" stroke-linejoin="round"/><g fill="#ffe28a"><circle cx="32" cy="45" r="2.5"/><circle cx="50" cy="48" r="2.5"/><circle cx="68" cy="45" r="2.5"/><circle cx="40" cy="62" r="2.5"/><circle cx="60" cy="62" r="2.5"/><circle cx="50" cy="77" r="2.5"/></g></symbol>
+<symbol id="f-바나나" viewBox="0 0 100 100"><path d="M76 14c10 34-12 68-62 62-6 4-4 10 4 14 42 20 82-20 68-74z" fill="#ffd43b" stroke="#c99a0e" stroke-width="3" stroke-linejoin="round"/><path d="M76 15l1-9 8 1 1 9z" fill="#7a5b1e"/><g fill="#6b4a12"><circle cx="52" cy="82" r="2"/><circle cx="68" cy="70" r="2.5"/><circle cx="76" cy="54" r="1.8"/></g></symbol>
+<symbol id="f-포도" viewBox="0 0 100 100"><path d="M50 28V8" stroke="#7a4a21" stroke-width="5" stroke-linecap="round"/><path d="M52 18q14-16 30-6-12 18-30 6z" fill="#4c9a3f"/><g fill="#8247b5" stroke="#5c2d85" stroke-width="2"><circle cx="28" cy="38" r="12"/><circle cx="50" cy="36" r="12"/><circle cx="72" cy="38" r="12"/><circle cx="38" cy="56" r="12"/><circle cx="61" cy="56" r="12"/><circle cx="50" cy="75" r="12"/></g></symbol>
+</svg>
+<main>
+<div class="head"><b>4차시</b><span>활동지</span></div>
+<div class="intro">(도입) 인공지능은 무엇을 보고 바나나인 줄 알까?</div>
+<div class="gallery"><figure><svg role="img" aria-label="사과 그림"><use href="#f-사과"/></svg><figcaption>사과</figcaption></figure><figure><svg role="img" aria-label="딸기 그림"><use href="#f-딸기"/></svg><figcaption>딸기</figcaption></figure><figure><svg role="img" aria-label="바나나 그림"><use href="#f-바나나"/></svg><figcaption>바나나</figcaption></figure><figure><svg role="img" aria-label="포도 그림"><use href="#f-포도"/></svg><figcaption>포도</figcaption></figure></div>
+<nav role="tablist" id="nav"></nav>
+
+<section data-tab="특성과 레이블">
+<h2>■ 특성(단서)과 레이블(정답)을 나눠 봅시다</h2>
+<p class="help">과일을 알아맞히는 AI입니다. 카드를 끌어 알맞은 칸에 놓으세요. 카드를 누른 뒤 칸 제목을 눌러도 옮겨집니다.</p>
+<div class="sort" data-zones="특성 (Feature)|레이블 (Label)" data-cards="노란색:0|사과:1|길고 휘어진 모양:0|바나나:1|껍질에 검은 점:0|포도:1|무게 200g:0|표면이 매끈함:0|딸기:1"></div>
+<div class="note">🤖 레이블은 우리가 데이터마다 미리 알려 주는 정답입니다. 정답을 잘못 알려 주면 어떻게 될까요?</div>
+</section>
+
+<section data-tab="잘못된 레이블 찾기">
+<h2>■ 학습 데이터에서 잘못 붙은 레이블을 고쳐 봅시다</h2>
+<p class="help">7개 중 하나가 잘못되었습니다. 레이블을 바꿔 고쳐 주세요.</p>
+<div class="scroll"><table id="tbl"><tr><th>번호</th><th>그림</th><th>색깔</th><th>모양</th><th>무게</th><th>레이블</th></tr></table></div>
+<div class="btns"><button class="primary" id="tCheck">정답 확인</button><button id="tReset">다시 하기</button><button id="tShow">정답 보기</button></div>
+<p class="msg" id="tMsg" aria-live="polite"></p>
+</section>
+
+<section data-tab="좋은 데이터 고르기">
+<h2>■ 손 모양(바위·보)을 구분하는 AI를 가르쳐 봅시다</h2>
+<p class="help">성능을 높이는 데이터와 방해하는 데이터를 나눠 담으세요.</p>
+<div class="sort" data-zones="도움이 되는 데이터|방해가 되는 데이터" data-cards="다양한 각도의 사진:0|여러 사람의 손 사진:0|밝은 곳과 어두운 곳의 사진:0|바위에 섞인 가위 사진:1|한 가지 배경의 사진만:1|클래스별로 충분한 수의 사진:0|흔들려 알아볼 수 없는 사진:1|레이블이 뒤바뀐 사진:1"></div>
+</section>
+
+<section data-tab="내 생각 정리">
+<h2>■ 밝은 배경에서만 학습한 AI를 어두운 곳에서 쓰면 어떻게 될까요?</h2>
+<textarea aria-label="내 생각" placeholder="결과를 예상하고 이유를 적어 보세요."></textarea>
+<div class="btns"><button id="exBtn">예시 답 보기</button></div>
+<p class="note" id="ex" hidden>배경까지 단서로 배워서 어두운 곳에서는 잘 틀릴 수 있습니다. 다양한 배경과 조명의 데이터를 더 모아야 합니다.</p>
+<h2 style="margin-top:20px">■ 내가 만들고 싶은 AI의 특성과 레이블은?</h2>
+<textarea aria-label="나의 AI" placeholder="해결할 문제 / 특성 / 레이블"></textarea>
+<p class="help">적은 내용은 저장·제출되지 않습니다. 화면을 닫기 전에 학습지에 옮겨 적으세요.</p>
+</section>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fruit=n=>{const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');v.setAttribute('class','fruit');v.setAttribute('aria-hidden','true');u.setAttribute('href','#f-'+n);v.append(u);return v};
+const secs=$$('section'), nav=$('#nav');
+function go(i){secs.forEach((s,j)=>s.hidden=i!==j);$$('button',nav).forEach((b,j)=>b.setAttribute('aria-selected',i===j))}
+secs.forEach((s,i)=>{
+  const b=el('button','',`활동 ${i+1} · ${s.dataset.tab}`);b.setAttribute('role','tab');b.onclick=()=>go(i);nav.append(b);
+  if(i<secs.length-1){const d=el('div','btns'),n=el('button','next','다음 활동 →');n.onclick=()=>{go(i+1);nav.scrollIntoView()};d.append(n);s.append(d)}
+});
+$$('.sort').forEach(box=>{
+  const bank=el('div','bank'), zones=el('div','zones'), msg=el('p','msg'), btns=el('div','btns');
+  msg.setAttribute('aria-live','polite');let picked=null;
+  const clear=()=>{$$('.card',box).forEach(c=>c.classList.remove('ok','no','sel'));msg.textContent=''};
+  const move=(c,to)=>{if(!c)return;clear();to.append(c);picked=null};
+  const droppable=t=>{t.ondragover=e=>e.preventDefault();t.ondrop=e=>{e.preventDefault();move(picked,t)}};
+  const cards=box.dataset.cards.split('|').map(s=>{
+    const [text,a]=s.split(':'),c=el('button','card',text);c.draggable=true;c.dataset.a=a;if(document.getElementById('f-'+text))c.prepend(fruit(text));
+    c.ondragstart=e=>{picked=c;e.dataTransfer.setData('text',text)};
+    c.onclick=()=>{const was=picked===c;clear();picked=was?null:c;if(picked)c.classList.add('sel')};
+    bank.append(c);return c});
+  const zs=box.dataset.zones.split('|').map(name=>{
+    const z=el('div','zone'),h=el('h3','',name);h.tabIndex=0;h.setAttribute('role','button');
+    z.append(h);z.onclick=e=>{if(!e.target.closest('.card'))move(picked,z)};
+    h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(picked,z)}};
+    droppable(z);zones.append(z);return z});
+  droppable(bank);
+  const act=(label,cls,fn)=>{const b=el('button',cls,label);b.onclick=fn;btns.append(b)};
+  act('정답 확인','primary',()=>{clear();let n=0;cards.forEach(c=>{const i=zs.indexOf(c.parentElement);if(i<0)return;const ok=i==c.dataset.a;c.classList.add(ok?'ok':'no');n+=ok});msg.textContent=`${cards.length}개 중 ${n}개 정답 (초록: 맞음, 빨강: 다시 생각)`});
+  act('다시 하기','',()=>{clear();picked=null;cards.forEach(c=>bank.append(c))});
+  act('정답 보기','',()=>{clear();cards.forEach(c=>zs[c.dataset.a].append(c))});
+  box.append(bank,zones,btns,msg);
+});
+const rows=[['빨강','둥긂','200g','사과'],['노랑','길고 휨','120g','바나나'],['보라','송이','500g','포도'],['빨강','둥긂','210g','사과'],['노랑','길고 휨','130g','바나나'],['보라','송이','480g','포도'],['노랑','길고 휨','125g','포도']];
+const sels=rows.map((r,i)=>{const tr=el('tr');[i+1,'',...r.slice(0,3)].forEach(v=>tr.append(el('td','',v)));tr.cells[1].append(fruit(i===6?'바나나':r[3]));
+  const s=el('select');s.setAttribute('aria-label',`${i+1}번 레이블`);['사과','바나나','포도'].forEach(o=>s.append(new Option(o,o)));s.value=r[3];
+  const td=el('td');td.append(s);tr.append(td);$('#tbl').append(tr);s.onchange=()=>$('#tMsg').textContent='';return s});
+const answer=i=>i===6?'바나나':rows[i][3];
+$('#tCheck').onclick=()=>{const ok=sels.every((s,i)=>s.value===answer(i));$('#tMsg').textContent=ok?'정답입니다. 7번은 바나나입니다.':'아직 잘못된 레이블이 있어요. 색깔과 모양을 비교해 보세요.'};
+$('#tReset').onclick=()=>{sels.forEach((s,i)=>s.value=rows[i][3]);$('#tMsg').textContent=''};
+$('#tShow').onclick=()=>{sels.forEach((s,i)=>s.value=answer(i));$('#tMsg').textContent='7번의 레이블은 포도가 아니라 바나나입니다.'};
+$('#exBtn').onclick=()=>$('#ex').hidden=!$('#ex').hidden;
+go(0);
+</script>
+</body>
+</html>
