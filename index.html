@@ -35,12 +35,25 @@ th,td{border:1px solid var(--line);padding:6px}th{background:var(--soft)}.scroll
 select{font:inherit;padding:4px}
 textarea{width:100%;min-height:80px;font:inherit;border:2px dashed var(--main);border-radius:12px;padding:10px}
 .note{background:#e9f0fe;border-radius:12px;padding:12px;margin-top:14px;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.gallery figure{margin:0;text-align:center;font-weight:800;border-radius:16px;padding:10px 4px;background:#ffe9e9;border:2px solid #f5b5b5}
+.gallery figure:nth-child(2){background:#ffeaf1;border-color:#f6b3ca}.gallery figure:nth-child(3){background:#fff7d6;border-color:#f0d56a}.gallery figure:nth-child(4){background:#f1e8fa;border-color:#cdb0e8}
+.gallery svg{width:min(90px,80%);aspect-ratio:1;display:block;margin:0 auto}
+.fruit{width:30px;height:30px;vertical-align:middle;margin-right:4px}
+body{background:linear-gradient(#fff0f7,#f8f7f9 420px) no-repeat #f8f7f9}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="f-사과" viewBox="0 0 100 100"><path d="M50 30C38 18 12 24 14 52c2 24 18 40 28 40 4 0 5-3 8-3s4 3 8 3c10 0 26-16 28-40 2-28-24-34-36-22z" fill="#e5383b"/><path d="M50 30q-2-14 6-22" stroke="#7a4a21" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 18q12-12 26-6-10 14-26 6z" fill="#4c9a3f"/><ellipse cx="30" cy="46" rx="6" ry="11" fill="#fff" opacity=".35"/></symbol>
+<symbol id="f-딸기" viewBox="0 0 100 100"><path d="M50 95C30 85 10 58 14 40c4-16 22-18 36-10 14-8 32-6 36 10 4 18-16 45-36 55z" fill="#f0334d"/><path d="M50 32L28 20l16 2 6-16 6 16 16-2z" fill="#3f9142" stroke="#3f9142" stroke-width="4" stroke-linejoin="round"/><g fill="#ffe28a"><circle cx="32" cy="45" r="2.5"/><circle cx="50" cy="48" r="2.5"/><circle cx="68" cy="45" r="2.5"/><circle cx="40" cy="62" r="2.5"/><circle cx="60" cy="62" r="2.5"/><circle cx="50" cy="77" r="2.5"/></g></symbol>
+<symbol id="f-바나나" viewBox="0 0 100 100"><path d="M76 14c10 34-12 68-62 62-6 4-4 10 4 14 42 20 82-20 68-74z" fill="#ffd43b" stroke="#c99a0e" stroke-width="3" stroke-linejoin="round"/><path d="M76 15l1-9 8 1 1 9z" fill="#7a5b1e"/><g fill="#6b4a12"><circle cx="52" cy="82" r="2"/><circle cx="68" cy="70" r="2.5"/><circle cx="76" cy="54" r="1.8"/></g></symbol>
+<symbol id="f-포도" viewBox="0 0 100 100"><path d="M50 28V8" stroke="#7a4a21" stroke-width="5" stroke-linecap="round"/><path d="M52 18q14-16 30-6-12 18-30 6z" fill="#4c9a3f"/><g fill="#8247b5" stroke="#5c2d85" stroke-width="2"><circle cx="28" cy="38" r="12"/><circle cx="50" cy="36" r="12"/><circle cx="72" cy="38" r="12"/><circle cx="38" cy="56" r="12"/><circle cx="61" cy="56" r="12"/><circle cx="50" cy="75" r="12"/></g></symbol>
+</svg>
 <main>
 <div class="head"><b>4차시</b><span>활동지</span></div>
 <div class="intro">(도입) 인공지능은 무엇을 보고 바나나인 줄 알까?</div>
+<div class="gallery"><figure><svg role="img" aria-label="사과 그림"><use href="#f-사과"/></svg><figcaption>사과</figcaption></figure><figure><svg role="img" aria-label="딸기 그림"><use href="#f-딸기"/></svg><figcaption>딸기</figcaption></figure><figure><svg role="img" aria-label="바나나 그림"><use href="#f-바나나"/></svg><figcaption>바나나</figcaption></figure><figure><svg role="img" aria-label="포도 그림"><use href="#f-포도"/></svg><figcaption>포도</figcaption></figure></div>
 <nav role="tablist" id="nav"></nav>
 
 <section data-tab="특성과 레이블">
@@ -53,7 +66,7 @@ textarea{width:100%;min-height:80px;font:inherit;border:2px dashed var(--main);b
 <section data-tab="잘못된 레이블 찾기">
 <h2>■ 학습 데이터에서 잘못 붙은 레이블을 고쳐 봅시다</h2>
 <p class="help">7개 중 하나가 잘못되었습니다. 레이블을 바꿔 고쳐 주세요.</p>
-<div class="scroll"><table id="tbl"><tr><th>번호</th><th>색깔</th><th>모양</th><th>무게</th><th>레이블</th></tr></table></div>
+<div class="scroll"><table id="tbl"><tr><th>번호</th><th>그림</th><th>색깔</th><th>모양</th><th>무게</th><th>레이블</th></tr></table></div>
 <div class="btns"><button class="primary" id="tCheck">정답 확인</button><button id="tReset">다시 하기</button><button id="tShow">정답 보기</button></div>
 <p class="msg" id="tMsg" aria-live="polite"></p>
 </section>
@@ -77,6 +90,7 @@ textarea{width:100%;min-height:80px;font:inherit;border:2px dashed var(--main);b
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fruit=n=>{const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');v.setAttribute('class','fruit');v.setAttribute('aria-hidden','true');u.setAttribute('href','#f-'+n);v.append(u);return v};
 const secs=$$('section'), nav=$('#nav');
 function go(i){secs.forEach((s,j)=>s.hidden=i!==j);$$('button',nav).forEach((b,j)=>b.setAttribute('aria-selected',i===j))}
 secs.forEach((s,i)=>{
@@ -90,7 +104,7 @@ $$('.sort').forEach(box=>{
   const move=(c,to)=>{if(!c)return;clear();to.append(c);picked=null};
   const droppable=t=>{t.ondragover=e=>e.preventDefault();t.ondrop=e=>{e.preventDefault();move(picked,t)}};
   const cards=box.dataset.cards.split('|').map(s=>{
-    const [text,a]=s.split(':'),c=el('button','card',text);c.draggable=true;c.dataset.a=a;
+    const [text,a]=s.split(':'),c=el('button','card',text);c.draggable=true;c.dataset.a=a;if(document.getElementById('f-'+text))c.prepend(fruit(text));
     c.ondragstart=e=>{picked=c;e.dataTransfer.setData('text',text)};
     c.onclick=()=>{const was=picked===c;clear();picked=was?null:c;if(picked)c.classList.add('sel')};
     bank.append(c);return c});
@@ -107,7 +121,7 @@ $$('.sort').forEach(box=>{
   box.append(bank,zones,btns,msg);
 });
 const rows=[['빨강','둥긂','200g','사과'],['노랑','길고 휨','120g','바나나'],['보라','송이','500g','포도'],['빨강','둥긂','210g','사과'],['노랑','길고 휨','130g','바나나'],['보라','송이','480g','포도'],['노랑','길고 휨','125g','포도']];
-const sels=rows.map((r,i)=>{const tr=el('tr');[i+1,...r.slice(0,3)].forEach(v=>tr.append(el('td','',v)));
+const sels=rows.map((r,i)=>{const tr=el('tr');[i+1,'',...r.slice(0,3)].forEach(v=>tr.append(el('td','',v)));tr.cells[1].append(fruit(i===6?'바나나':r[3]));
   const s=el('select');s.setAttribute('aria-label',`${i+1}번 레이블`);['사과','바나나','포도'].forEach(o=>s.append(new Option(o,o)));s.value=r[3];
   const td=el('td');td.append(s);tr.append(td);$('#tbl').append(tr);s.onchange=()=>$('#tMsg').textContent='';return s});
 const answer=i=>i===6?'바나나':rows[i][3];
